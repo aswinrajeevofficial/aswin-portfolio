@@ -32,4 +32,3 @@ If you're ever stuck somewhere not having the opportunity to innovate or in a pl
 AI is here to stay and you got to be one step ahead and become valuable in ways you don't really associate with your role. The role of a technical writer is evolving. You're expected to create content that goes into models so that the end user that sits in front of a chat interface gets the right information. There may soon be a shift in documentation websites that just have a chat interface with the top chats from users or something that's pinned by the company.
 
 Until the next monthly log, happy writing!
-

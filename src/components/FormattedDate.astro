@@ -10,11 +10,9 @@ const { date, class: className } = Astro.props;
 ---
 
 <time class={className} datetime={date.toISOString()}>
-  {
-    date.toLocaleDateString(DATE_LOCALE, {
-      year: 'numeric',
-      month: 'short',
-      day: '2-digit',
-    })
-  }
+  {date.toLocaleDateString(DATE_LOCALE, {
+    year: 'numeric',
+    month: 'short',
+    day: '2-digit',
+  })}
 </time>

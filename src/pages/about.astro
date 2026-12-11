@@ -48,32 +48,29 @@ const educationItemsWithMarkdown = educationItems.map((item) => ({
     <section class="about-hero" aria-labelledby="about-title">
       <div class="about-intro">
         <h1 id="about-title" class="about-title">
-          {headlineFirst}<br />
+          {headlineFirst}
+          <br />
           {headlineSecond}
         </h1>
-        <p class="about-lead">
-          {profileLead}
-        </p>
+        <p class="about-lead">{profileLead}</p>
       </div>
 
       <aside
         class:list={['profile-panel', !hasProfileImage && 'profile-panel--text']}
         aria-label="Profile preview"
       >
-        {
-          hasProfileImage && (
-            <figure class="profile-media">
-              <img
-                src={profileImageUrl}
-                width="720"
-                height="720"
-                alt={`${profileName} profile portrait`}
-                loading="eager"
-                referrerpolicy="no-referrer"
-              />
-            </figure>
-          )
-        }
+        {hasProfileImage && (
+          <figure class="profile-media">
+            <img
+              src={profileImageUrl}
+              width="720"
+              height="720"
+              alt={`${profileName} profile portrait`}
+              loading="eager"
+              referrerpolicy="no-referrer"
+            />
+          </figure>
+        )}
         <div class="profile-summary">
           <p class="profile-name">{profileName}</p>
           <p class="profile-role">{profileRole}</p>
@@ -83,24 +80,22 @@ const educationItemsWithMarkdown = educationItems.map((item) => ({
             <dt>Location</dt>
             <dd>{profileLocation}</dd>
           </div>
-          {
-            profileLinks.length > 0 && (
-              <div>
-                <dt>Links</dt>
-                <dd class="profile-links">
-                  {profileLinks.map((link) => (
-                    <a
-                      href={link.href}
-                      target={link.href.startsWith('mailto:') ? undefined : '_blank'}
-                      rel={link.href.startsWith('mailto:') ? undefined : 'noopener'}
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                </dd>
-              </div>
-            )
-          }
+          {profileLinks.length > 0 && (
+            <div>
+              <dt>Links</dt>
+              <dd class="profile-links">
+                {profileLinks.map((link) => (
+                  <a
+                    href={link.href}
+                    target={link.href.startsWith('mailto:') ? undefined : '_blank'}
+                    rel={link.href.startsWith('mailto:') ? undefined : 'noopener'}
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </dd>
+            </div>
+          )}
         </dl>
       </aside>
     </section>
@@ -108,45 +103,43 @@ const educationItemsWithMarkdown = educationItems.map((item) => ({
     <section class="about-section" aria-label={careerLabel}>
       <p class="section-label">{careerLabel}</p>
       <div class="career-list">
-        {
-          careerItemsWithMarkdown.map((item) => (
-            <article class="career-item">
-              <time>{item.period}</time>
-              <div>
-                <h3>
-                  {item.role} @ {item.title}
-                </h3>
-                <div class="career-description" set:html={item.descriptionHtml} />
-              </div>
-            </article>
-          ))
-        }
+        {careerItemsWithMarkdown.map((item) => (
+          <article class="career-item">
+            <time>{item.period}</time>
+            <div>
+              <h3>
+                {item.role} @ {item.title}
+              </h3>
+              <div class="career-description" set:html={item.descriptionHtml} />
+            </div>
+          </article>
+        ))}
       </div>
     </section>
 
     <section class="about-section about-statement" aria-label={educationLabel}>
       <p class="section-label">{educationLabel}</p>
       <div class="career-list">
-        {
-          educationItemsWithMarkdown.map((item) => (
-            <article class="career-item">
-              <time>{item.period}</time>
-              <div>
-                <h3>{item.college}</h3>
-                <p class="career-role">{item.role}</p>
-                <p class="career-grade">Grade: {item.grade}</p>
-                <div class="career-description" set:html={item.descriptionHtml} />
-              </div>
-            </article>
-          ))
-        }
+        {educationItemsWithMarkdown.map((item) => (
+          <article class="career-item">
+            <time>{item.period}</time>
+            <div>
+              <h3>{item.college}</h3>
+              <p class="career-role">{item.role}</p>
+              <p class="career-grade">Grade: {item.grade}</p>
+              <div class="career-description" set:html={item.descriptionHtml} />
+            </div>
+          </article>
+        ))}
       </div>
     </section>
 
     <section class="about-section about-statement" aria-label={interestsLabel}>
       <p class="section-label">{interestsLabel}</p>
       <ul class="skills">
-        {skills.map((item) => <li class="skills-list">{item}</li>)}
+        {skills.map((item) => (
+          <li class="skills-list">{item}</li>
+        ))}
       </ul>
     </section>
   </main>

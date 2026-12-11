@@ -10,13 +10,19 @@ const headerTitle = config.site.logoLabel || config.site.title;
 const navItems = config.nav;
 ---
 
-<a href="#main-content" class="skip-link" tabindex="0">{skipLinkLabel}</a>
+<a href="#main-content" class="skip-link" tabindex="0">
+  {skipLinkLabel}
+</a>
 <header class="site-header glass">
   <nav class="nav-inner" aria-label={navAriaLabel}>
-    <a href={withBase('/')} class="nav-logo">{headerTitle}</a>
+    <a href={withBase('/')} class="nav-logo">
+      {headerTitle}
+    </a>
     <div class="nav-right">
       <div class="nav-links">
-        {navItems.map((item) => <HeaderLink href=`${item.href}`>{item.label}</HeaderLink>)}
+        {navItems.map((item) => (
+          <HeaderLink href=`${item.href}`>{item.label}</HeaderLink>
+        ))}
       </div>
       <ThemeToggle />
     </div>
@@ -39,8 +45,8 @@ const navItems = config.nav;
         const activeElement = document.activeElement;
         const hasKeyboardFocus =
           activeElement instanceof HTMLElement &&
-            header.contains(activeElement) &&
-            activeElement.matches(':focus-visible');
+          header.contains(activeElement) &&
+          activeElement.matches(':focus-visible');
 
         header.classList.toggle('is-scrolled', currentY > 8);
 
@@ -79,104 +85,104 @@ const navItems = config.nav;
 </script>
 
 <style>
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  height: var(--nav-height);
-  border-bottom: none;
-  background-color: var(--bg-primary);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  transform: translateY(0);
-  transition:
-    transform var(--duration-normal) var(--ease-out),
-    background-color var(--duration-fast) var(--ease-out);
-  will-change: transform;
-}
-
-.site-header.glass {
-  background-color: var(--bg-primary);
-}
-
-:global([data-theme='dark']) .site-header.glass,
-:global(:root:not([data-theme='light'])) .site-header.glass {
-  background-color: var(--bg-primary);
-}
-
-.site-header.glass.is-scrolled {
-  background-color: color-mix(in srgb, var(--bg-primary) 88%, transparent);
-}
-
-:global([data-theme='dark']) .site-header.glass.is-scrolled {
-  background-color: color-mix(in srgb, var(--bg-primary) 82%, transparent);
-}
-
-.site-header.is-hidden {
-  transform: translateY(calc(-1 * var(--nav-height)));
-}
-
-.nav-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  max-width: var(--max-width-wide);
-  margin: 0 auto;
-  padding: 0 var(--space-6);
-  height: 100%;
-}
-
-.nav-logo {
-  font-size: var(--text-title-3);
-  font-weight: var(--weight-semibold);
-  color: var(--label-primary);
-  text-decoration: none;
-  letter-spacing: var(--tracking-tight);
-  transition:
-    color var(--duration-fast) var(--ease-out),
-    opacity var(--duration-fast) var(--ease-out);
-}
-
-.nav-logo:hover {
-  opacity: 0.7;
-}
-
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: var(--space-5);
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-}
-
-@media (min-width: 55rem) {
-  .nav-right {
-    margin-right: calc(var(--max-width-wide) - var(--max-width-content) - var(--space-12));
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--nav-height);
+    border-bottom: none;
+    background-color: var(--bg-primary);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    transform: translateY(0);
+    transition:
+      transform var(--duration-normal) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out);
+    will-change: transform;
   }
-}
 
-@media (max-width: 600px) {
+  .site-header.glass {
+    background-color: var(--bg-primary);
+  }
+
+  :global([data-theme='dark']) .site-header.glass,
+  :global(:root:not([data-theme='light'])) .site-header.glass {
+    background-color: var(--bg-primary);
+  }
+
+  .site-header.glass.is-scrolled {
+    background-color: color-mix(in srgb, var(--bg-primary) 88%, transparent);
+  }
+
+  :global([data-theme='dark']) .site-header.glass.is-scrolled {
+    background-color: color-mix(in srgb, var(--bg-primary) 82%, transparent);
+  }
+
+  .site-header.is-hidden {
+    transform: translateY(calc(-1 * var(--nav-height)));
+  }
+
   .nav-inner {
-    padding: 0 var(--space-4);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: var(--max-width-wide);
+    margin: 0 auto;
+    padding: 0 var(--space-6);
+    height: 100%;
+  }
+
+  .nav-logo {
+    font-size: var(--text-title-3);
+    font-weight: var(--weight-semibold);
+    color: var(--label-primary);
+    text-decoration: none;
+    letter-spacing: var(--tracking-tight);
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      opacity var(--duration-fast) var(--ease-out);
+  }
+
+  .nav-logo:hover {
+    opacity: 0.7;
   }
 
   .nav-right {
-    gap: var(--space-3);
-    margin-right: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
   }
 
   .nav-links {
-    gap: var(--space-3);
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .site-header {
-    transition: none;
+  @media (min-width: 55rem) {
+    .nav-right {
+      margin-right: calc(var(--max-width-wide) - var(--max-width-content) - var(--space-12));
+    }
   }
-}
+
+  @media (max-width: 600px) {
+    .nav-inner {
+      padding: 0 var(--space-4);
+    }
+
+    .nav-right {
+      gap: var(--space-3);
+      margin-right: 0;
+    }
+
+    .nav-links {
+      gap: var(--space-3);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header {
+      transition: none;
+    }
+  }
 </style>

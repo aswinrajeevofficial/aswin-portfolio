@@ -105,7 +105,9 @@ const websiteJsonLd =
   (function () {
     let d;
     try {
-      d = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      d =
+        localStorage.getItem('theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     } catch {
       d = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
@@ -113,7 +115,9 @@ const websiteJsonLd =
     el.setAttribute('data-theme', d);
     el.classList.add('no-transitions');
     requestAnimationFrame(function () {
-      requestAnimationFrame(function () { el.classList.remove('no-transitions'); });
+      requestAnimationFrame(function () {
+        el.classList.remove('no-transitions');
+      });
     });
   })();
 </script>
@@ -125,14 +129,12 @@ const websiteJsonLd =
 <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
 <link rel="sitemap" href={sitemapHref} />
 <link rel="preload" href={pretendardFontUrl} as="font" type="font/woff2" crossorigin />
-{
-  commentsEnabled && (
-    <>
-      <link rel="preconnect" href="https://giscus.app" crossorigin />
-      <link rel="preconnect" href="https://github.com" crossorigin />
-    </>
-  )
-}
+{commentsEnabled && (
+  <>
+    <link rel="preconnect" href="https://giscus.app" crossorigin />
+    <link rel="preconnect" href="https://github.com" crossorigin />
+  </>
+)}
 <meta name="theme-color" content="#f7fbfd" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#18181b" media="(prefers-color-scheme: dark)" />
 <link rel="alternate" type="application/rss+xml" title={`${SITE_TITLE} RSS`} href={rssHref} />
@@ -164,11 +166,9 @@ const websiteJsonLd =
 <meta property="og:locale" content={ogLocale} />
 <meta property="og:site_name" content={SITE_TITLE} />
 {type === 'article' && pubDate && <meta property="article:published_time" content={pubDate} />}
-{
-  type === 'article' && updatedDate && (
-    <meta property="article:modified_time" content={updatedDate} />
-  )
-}
+{type === 'article' && updatedDate && (
+  <meta property="article:modified_time" content={updatedDate} />
+)}
 {type === 'article' && <meta property="article:author" content={SITE_AUTHOR} />}
 
 <!-- Twitter / X -->

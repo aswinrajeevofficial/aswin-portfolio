@@ -84,32 +84,32 @@ const jsonLd = serializeScriptJson({
 
   <main id="main-content" class="post-main">
     <article data-pagefind-body>
-      <a href={postsBase} class="back-link">{tr.backLink}</a>
+      <a href={postsBase} class="back-link">
+        {tr.backLink}
+      </a>
 
       <header class="post-header">
         <div class="post-accent"></div>
         <div class="post-meta">
           <FormattedDate class="meta-date" date={pubDate} />
-          {
-            readingTime && (
-              <>
-                <span class="dot">·</span>
-                <span class="meta-item">{tr.readingTime(readingTime)}</span>
-              </>
-            )
-          }
-          {
-            updatedDate && (
-              <>
-                <span class="dot">·</span>
-                <span class="meta-updated">
-                  {tr.updated} <FormattedDate date={updatedDate} />
-                </span>
-              </>
-            )
-          }
+          {readingTime && (
+            <>
+              <span class="dot">·</span>
+              <span class="meta-item">{tr.readingTime(readingTime)}</span>
+            </>
+          )}
+          {updatedDate && (
+            <>
+              <span class="dot">·</span>
+              <span class="meta-updated">
+                {tr.updated} <FormattedDate date={updatedDate} />
+              </span>
+            </>
+          )}
         </div>
-        <h1 class="post-title" data-pagefind-meta="title">{title}</h1>
+        <h1 class="post-title" data-pagefind-meta="title">
+          {title}
+        </h1>
         {description && <p class="post-description">{description}</p>}
       </header>
 
@@ -119,19 +119,17 @@ const jsonLd = serializeScriptJson({
         <slot />
       </div>
 
-      {
-        relatedPosts.length > 0 && (
-          <section class="related-section" data-pagefind-ignore="all">
-            <div class="related-header">
-              <p class="related-label">{tr.relatedPosts}</p>
-              <a href={postsBase} class="related-view-all">
-                {tr.allPosts}
-              </a>
-            </div>
-            <FeaturedPostGrid posts={relatedPosts} variant="related" />
-          </section>
-        )
-      }
+      {relatedPosts.length > 0 && (
+        <section class="related-section" data-pagefind-ignore="all">
+          <div class="related-header">
+            <p class="related-label">{tr.relatedPosts}</p>
+            <a href={postsBase} class="related-view-all">
+              {tr.allPosts}
+            </a>
+          </div>
+          <FeaturedPostGrid posts={relatedPosts} variant="related" />
+        </section>
+      )}
     </article>
     <Comments />
   </main>

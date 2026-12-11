@@ -15,11 +15,11 @@ Over time, though, the platform seemed to slow down. Development has almost comp
 
 My main requirements for the new platform were:
 
-* Flexibility - I wanted control over the structure, styling, and content of the site.
-* Customisation - I did not want to be boxed into a drag-and-drop editor or a limited set of components.
-* Theme support - Starting from a good-looking template would make the migration much easier.
-* Performance - For a personal site and blog, pages should be lightweight and quick to load.
-* Longevity - I wanted a setup based on open tools and plain files that would be easy to move again in the future if needed.
+- Flexibility - I wanted control over the structure, styling, and content of the site.
+- Customisation - I did not want to be boxed into a drag-and-drop editor or a limited set of components.
+- Theme support - Starting from a good-looking template would make the migration much easier.
+- Performance - For a personal site and blog, pages should be lightweight and quick to load.
+- Longevity - I wanted a setup based on open tools and plain files that would be easy to move again in the future if needed.
 
 There are plenty of excellent static site generators out there, but I eventually chose Astro. It has a relatively low barrier to entry for someone who already knows JavaScript, produces very fast sites, and feels flexible without requiring me to build everything from scratch.
 
@@ -58,11 +58,11 @@ My old website builder did not provide a clean export path for all of my content
 
 Each post needed to be reviewed and converted Markdown. That included:
 
-* Recreating titles, dates, and tags
-* Cleaning up old formatting
-* Moving images into the new project
-* Updating internal links
-* Rewriting sections that no longer matched the new site structure
+- Recreating titles, dates, and tags
+- Cleaning up old formatting
+- Moving images into the new project
+- Updating internal links
+- Rewriting sections that no longer matched the new site structure
 
 It was repetitive work, but it also gave me an opportunity to revisit older content that needed small edits.
 

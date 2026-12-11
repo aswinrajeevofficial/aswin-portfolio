@@ -26,9 +26,9 @@ A patch version is often released as a hotfix to fix bugs. This also doesn't bre
 
 Just knowing about these versions is not enough. There are also a wide range of common conventions that come along with it.
 
-* A breaking change always requires a major version increment.
-* If you've released a version, you cannot modify it.
-* If you've alpha or beta software, you can indicate them using a hyphen like `1.0.0-alpha`.
+- A breaking change always requires a major version increment.
+- If you've released a version, you cannot modify it.
+- If you've alpha or beta software, you can indicate them using a hyphen like `1.0.0-alpha`.
 
 ## Dependency management in `package.json`
 

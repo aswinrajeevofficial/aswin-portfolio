@@ -33,10 +33,10 @@ I started with a VPS at Hostinger because their pricing was hard to beat, but I 
 
 On the VPS, I installed Debian and did some basic hardening:
 
-* configured SSH
-* moved SSH off the default port (22)
-* disabled password logins
-* installed UFW (Uncomplicated Firewall) and denied inbound traffic by default, only allowing the ports needed for my setup
+- configured SSH
+- moved SSH off the default port (22)
+- disabled password logins
+- installed UFW (Uncomplicated Firewall) and denied inbound traffic by default, only allowing the ports needed for my setup
 
 After that, I installed Docker and Docker Compose and deployed Pangolin following their documentation. Once the tunnel and reverse proxy were working, I finally felt like I had a solid base to build on. There’s also an option to add CrowdSec for extra protection (it helps identify and block abusive traffic using shared threat intelligence). My home server is a Beelink mini PC with 32GB of RAM, a 512GB SSD, and a 13th-gen i5 CPU. For the services I’m planning to run, starting with photos and expanding from there, it’s been more than capable so far.
 

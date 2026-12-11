@@ -82,7 +82,7 @@ const resolveGiscusTheme = async (container: HTMLElement): Promise<string> => {
 const setDataAttribute = (
   script: HTMLScriptElement,
   name: string,
-  value: string | undefined,
+  value: string | undefined
 ): void => {
   if (value) script.setAttribute(name, value);
 };
@@ -132,7 +132,7 @@ const clearGiscusRevealTimers = (): void => {
 const scheduleGiscusReveal = (
   container: HTMLElement,
   delay: number,
-  options: { kind?: 'fallback' | 'measured'; requireMeasuredHeight?: boolean } = {},
+  options: { kind?: 'fallback' | 'measured'; requireMeasuredHeight?: boolean } = {}
 ): void => {
   const kind = options.kind || 'measured';
   if (kind === 'fallback' && giscusFallbackRevealTimer !== null) {
@@ -179,7 +179,7 @@ const appendGiscusClient = async (container: HTMLElement): Promise<void> => {
 const reloadLocalCustomGiscusTheme = async (
   container: HTMLElement,
   iframe: HTMLIFrameElement,
-  themeVariant: string,
+  themeVariant: string
 ): Promise<void> => {
   const theme = await resolveGiscusTheme(container);
   const iframeHeight = Math.max(
@@ -219,7 +219,11 @@ const mountResizeMessageListener = (): void => {
     iframe.style.height = `${Math.ceil(resizeHeight + GISCUS_CUSTOM_THEME_HEIGHT_BUFFER)}px`;
 
     const hasMeasuredHeight = iframe.getBoundingClientRect().height >= GISCUS_REVEAL_MIN_HEIGHT;
-    if (container.classList.contains('is-loading') && resizeHeight >= GISCUS_REVEAL_MIN_HEIGHT && hasMeasuredHeight) {
+    if (
+      container.classList.contains('is-loading') &&
+      resizeHeight >= GISCUS_REVEAL_MIN_HEIGHT &&
+      hasMeasuredHeight
+    ) {
       scheduleGiscusReveal(container, GISCUS_REVEAL_STABILIZE_DELAY, {
         kind: 'measured',
         requireMeasuredHeight: true,
@@ -265,7 +269,8 @@ const updateGiscusTheme = async (container: HTMLElement): Promise<void> => {
   if (!iframe?.contentWindow) return;
 
   const themeVariant = getGiscusThemeVariant(container);
-  const usesLocalCustomTheme = container.dataset.themeMode === 'custom' && window.location.protocol !== 'https:';
+  const usesLocalCustomTheme =
+    container.dataset.themeMode === 'custom' && window.location.protocol !== 'https:';
   if (usesLocalCustomTheme) {
     if (container.dataset.giscusAppliedTheme === themeVariant) return;
     void reloadLocalCustomGiscusTheme(container, iframe, themeVariant);

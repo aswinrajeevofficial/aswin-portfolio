@@ -21,9 +21,9 @@ For example, a newer Intel processor may use a different LGA socket than an olde
 
 This is why it is important to check three things before buying:
 
-* The CPU socket
-* The motherboard socket
-* The chipset support list
+- The CPU socket
+- The motherboard socket
+- The chipset support list
 
 The socket tells you whether the CPU can physically fit into the motherboard. The chipset and BIOS support tell you whether the motherboard can actually run that CPU properly.
 
@@ -69,8 +69,8 @@ Chipsets are usually divided into different tiers. The socket decides whether th
 
 In simple terms:
 
-* Entry-level chipsets are good for basic systems and budget builds.
-* Mid-range chipsets are ideal for most gaming and productivity PCs.
-* High-end chipsets are best for enthusiasts, overclockers, and users who need lots of connectivity.
+- Entry-level chipsets are good for basic systems and budget builds.
+- Mid-range chipsets are ideal for most gaming and productivity PCs.
+- High-end chipsets are best for enthusiasts, overclockers, and users who need lots of connectivity.
 
 In short, the socket tells you whether the CPU can physically fit into the motherboard, while the chipset determines what features the motherboard supports. Before buying, always check the motherboard’s CPU support list, BIOS requirements, and memory compatibility. Doing this can save you from one of the most common PC building mistakes: buying parts that look compatible but do not actually work together.

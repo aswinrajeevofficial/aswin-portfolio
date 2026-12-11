@@ -69,11 +69,9 @@ const [leadTestimonial, ...moreTestimonials] = testimonials;
     <section class="hero">
       <h1 class="hero-title">
         <span class="hero-title-line">{tr.heroTitle}</span>
-        {
-          tr.heroTitleLine2 && (
-            <span class="hero-title-line hero-title-line--accent">{tr.heroTitleLine2}</span>
-          )
-        }
+        {tr.heroTitleLine2 && (
+          <span class="hero-title-line hero-title-line--accent">{tr.heroTitleLine2}</span>
+        )}
       </h1>
 
       <div class="hero-flex-wrapper">
@@ -89,130 +87,120 @@ const [leadTestimonial, ...moreTestimonials] = testimonials;
         </div>
         <p class="hero-desc">{SITE_DESCRIPTION}</p>
       </div>
-      {
-        featured && (
-          <section class="featured-section">
-            <a href={withBase(`/posts/${featured.id}/`)} class="featured-card">
-              <div class="featured-text">
-                <p class="featured-meta">
-                  <FormattedDate date={featured.data.pubDate} />
-                </p>
-                <h2 class="featured-title">{featured.data.title}</h2>
-                {featured.data.description && (
-                  <p class="featured-desc">{featured.data.description}</p>
-                )}
-                <span class="featured-cta">{tr.readLink}</span>
-              </div>
-              <div class="featured-thumb-wrap" style={featuredPlaceholderStyle}>
-                {featured.data.heroImage ? (
-                  <Image
-                    src={featured.data.heroImage}
-                    alt={featured.data.title}
-                    class="featured-thumb"
-                    widths={[400, 720, 960, 1280]}
-                    sizes="(max-width: 600px) calc(100vw - 32px), 360px"
-                    quality={88}
-                    loading="lazy"
-                  />
-                ) : (
-                  <div class="featured-thumb card-img-placeholder" />
-                )}
-              </div>
-            </a>
-          </section>
-        )
-      }
-      {
-        heroPosts.length > 0 && (
-          <nav class="hero-recent" aria-label="Selected posts">
-            <div class="hero-recent-list">
-              {heroPosts.map((post) => {
-                const heroDate = getHeroDateParts(post.data.pubDate);
-
-                return (
-                  <a href={withBase(`/posts/${post.id}/`)} class="hero-recent-item">
-                    <span class="hero-recent-main">
-                      <span class="hero-recent-title">{post.data.title}</span>
-                      <span class="hero-recent-arrow" aria-hidden="true">
-                        ↗
-                      </span>
-                    </span>
-                    <span class="hero-recent-date">
-                      <time datetime={post.data.pubDate.toISOString()} aria-label={heroDate.label}>
-                        {heroDate.parts.map((part) => (
-                          <span class={`hero-recent-date-${part.type}`}>{part.value}</span>
-                        ))}
-                      </time>
-                    </span>
-                  </a>
-                );
-              })}
+      {featured && (
+        <section class="featured-section">
+          <a href={withBase(`/posts/${featured.id}/`)} class="featured-card">
+            <div class="featured-text">
+              <p class="featured-meta">
+                <FormattedDate date={featured.data.pubDate} />
+              </p>
+              <h2 class="featured-title">{featured.data.title}</h2>
+              {featured.data.description && (
+                <p class="featured-desc">{featured.data.description}</p>
+              )}
+              <span class="featured-cta">{tr.readLink}</span>
             </div>
-          </nav>
-        )
-      }
+            <div class="featured-thumb-wrap" style={featuredPlaceholderStyle}>
+              {featured.data.heroImage ? (
+                <Image
+                  src={featured.data.heroImage}
+                  alt={featured.data.title}
+                  class="featured-thumb"
+                  widths={[400, 720, 960, 1280]}
+                  sizes="(max-width: 600px) calc(100vw - 32px), 360px"
+                  quality={88}
+                  loading="lazy"
+                />
+              ) : (
+                <div class="featured-thumb card-img-placeholder" />
+              )}
+            </div>
+          </a>
+        </section>
+      )}
+      {heroPosts.length > 0 && (
+        <nav class="hero-recent" aria-label="Selected posts">
+          <div class="hero-recent-list">
+            {heroPosts.map((post) => {
+              const heroDate = getHeroDateParts(post.data.pubDate);
+
+              return (
+                <a href={withBase(`/posts/${post.id}/`)} class="hero-recent-item">
+                  <span class="hero-recent-main">
+                    <span class="hero-recent-title">{post.data.title}</span>
+                    <span class="hero-recent-arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </span>
+                  <span class="hero-recent-date">
+                    <time datetime={post.data.pubDate.toISOString()} aria-label={heroDate.label}>
+                      {heroDate.parts.map((part) => (
+                        <span class={`hero-recent-date-${part.type}`}>{part.value}</span>
+                      ))}
+                    </time>
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+        </nav>
+      )}
     </section>
-    {
-      gridPosts.length > 0 && (
-        <section class="posts-section">
-          <div class="posts-header">
-            <a href={withBase('/posts')} class="view-all">
-              {tr.viewAll}
-            </a>
-          </div>
-          <FeaturedPostGrid posts={gridPosts} />
-        </section>
-      )
-    }
-    {
-      leadTestimonial && (
-        <section class="testimonials-section" aria-labelledby="testimonials-title">
-          <div class="testimonials-header">
-            <span class="testimonials-accent" aria-hidden="true" />
-            <h2 id="testimonials-title" class="testimonials-title">
-              Testimonials
-            </h2>
-            <span class="testimonials-rule" aria-hidden="true" />
-          </div>
+    {gridPosts.length > 0 && (
+      <section class="posts-section">
+        <div class="posts-header">
+          <a href={withBase('/posts')} class="view-all">
+            {tr.viewAll}
+          </a>
+        </div>
+        <FeaturedPostGrid posts={gridPosts} />
+      </section>
+    )}
+    {leadTestimonial && (
+      <section class="testimonials-section" aria-labelledby="testimonials-title">
+        <div class="testimonials-header">
+          <span class="testimonials-accent" aria-hidden="true" />
+          <h2 id="testimonials-title" class="testimonials-title">
+            Testimonials
+          </h2>
+          <span class="testimonials-rule" aria-hidden="true" />
+        </div>
 
-          <figure class="testimonial testimonial--lead">
-            <blockquote class="testimonial-quote">
-              <p>“{leadTestimonial.quote}”</p>
-            </blockquote>
-            <figcaption class="testimonial-author">
-              <span class="testimonial-author-rule" aria-hidden="true" />
-              <span class="testimonial-author-details">
-                <strong>{leadTestimonial.name}</strong>
-                <span>
-                  {leadTestimonial.role}, {leadTestimonial.company}
-                </span>
+        <figure class="testimonial testimonial--lead">
+          <blockquote class="testimonial-quote">
+            <p>“{leadTestimonial.quote}”</p>
+          </blockquote>
+          <figcaption class="testimonial-author">
+            <span class="testimonial-author-rule" aria-hidden="true" />
+            <span class="testimonial-author-details">
+              <strong>{leadTestimonial.name}</strong>
+              <span>
+                {leadTestimonial.role}, {leadTestimonial.company}
               </span>
-            </figcaption>
-          </figure>
+            </span>
+          </figcaption>
+        </figure>
 
-          {
-            moreTestimonials.length > 0 && (
-              <div class="testimonials-ledger">
-                {moreTestimonials.map((testimonial) => (
-                  <figure class="testimonial testimonial--entry">
-                    <blockquote class="testimonial-quote">
-                      <p>“{testimonial.quote}”</p>
-                    </blockquote>
-                    <figcaption class="testimonial-author">
-                      <span class="testimonial-author-details">
-                        <strong>{testimonial.name}</strong>
-                        <span>
-                          {testimonial.role}, {testimonial.company}
-                        </span>
-                      </span>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            )
-          }
-        </section>
-      )
-    }
+        {moreTestimonials.length > 0 && (
+          <div class="testimonials-ledger">
+            {moreTestimonials.map((testimonial) => (
+              <figure class="testimonial testimonial--entry">
+                <blockquote class="testimonial-quote">
+                  <p>“{testimonial.quote}”</p>
+                </blockquote>
+                <figcaption class="testimonial-author">
+                  <span class="testimonial-author-details">
+                    <strong>{testimonial.name}</strong>
+                    <span>
+                      {testimonial.role}, {testimonial.company}
+                    </span>
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+      </section>
+    )}
   </main>
 </BaseLayout>

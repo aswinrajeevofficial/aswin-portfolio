@@ -23,11 +23,11 @@ image: vaultwarden/server:latest
 container_name: vaultwarden
 restart: unless-stopped
 environment:
-DOMAIN: "https://vw.domain.tld"
+DOMAIN: 'https://vw.domain.tld'
 volumes:
-   - ./vw-data/:/data/
+  - ./vw-data/:/data/
 ports:
-   - 127.0.0.1:8000:80
+  - 127.0.0.1:8000:80
 ```
 
 Vaultwarden doesn't work well on HTTP since it handles sensitive information. You can test things out locally but for any kind of deployment, you'll need to have SSL certificates so that communication between your clients and the server are secure. Because I'm using Pangolin, it was very easy to expose it to the Internet, get free SSL certificates from Let's Encrypt, and have my very own instance of a password manager. Once you have the instance up and running, you can use the official Bitwarden clients to access your instance. Make sure that you create an account for yourself and have a super strong master password. This is the only password you'll need to remember. If you lose this, you lose access to your vault.

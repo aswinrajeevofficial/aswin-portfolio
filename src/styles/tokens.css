@@ -27,8 +27,8 @@
 :root {
   /* Font Families */
   --font-sans:
-    'Pretendard Variable', Pretendard, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue',
-    Arial, sans-serif;
+    'Pretendard Variable', Pretendard, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
   --font-mono: 'Tone Mono', Menlo, Consolas, ui-monospace, monospace;
 
   /* Type Scale */

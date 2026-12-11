@@ -179,28 +179,27 @@ Dissertation: A serverless computing framework based on Kubernetes for applicati
       },
       {
         quote:
-          "Aswin is a gem on Upwork. A great writer and a great engineer who can write clearly and back up his writing with technical arguments.",
+          'Aswin is a gem on Upwork. A great writer and a great engineer who can write clearly and back up his writing with technical arguments.',
         name: 'Herve Vu Roussel',
         role: 'Founder',
         company: 'QuoadAI',
       },
       {
         quote:
-          "Aswin worked hard to ensure the contract was completed successfully and on time. He accepted ongoing feedback and made updates as required throughout. Nice job!",
+          'Aswin worked hard to ensure the contract was completed successfully and on time. He accepted ongoing feedback and made updates as required throughout. Nice job!',
         name: 'John Brady',
         role: 'Founder',
         company: 'Powwow Technologies',
       },
       {
         quote:
-          "Aswin has a great combination of technical and writing skills ideal for writing technical articles. Highly recommended.",
+          'Aswin has a great combination of technical and writing skills ideal for writing technical articles. Highly recommended.',
         name: 'Chris Closset',
         role: 'Co Founder',
         company: 'Hexact, Inc',
       },
       {
-        quote:
-          "Excellent tutorial and example code, nice work on a tricky topic!",
+        quote: 'Excellent tutorial and example code, nice work on a tricky topic!',
         name: 'Filip Balun',
         role: 'Growth Marketer',
         company: 'TalkJS',

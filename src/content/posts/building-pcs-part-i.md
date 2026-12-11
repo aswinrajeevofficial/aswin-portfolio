@@ -19,13 +19,13 @@ Before we get to the components, the first and most important thing you need bef
 
 With that out of the way, let’s get into the components.
 
-* PC case - The case houses all your components. Cases come in different sizes, like towers, mid towers, mini towers, and the one you choose determines what size motherboard you can use. Or you could get a motherboard of a particular size and get a case that fits it.
-* Motherboard - The motherboard is the main board that connects all the individual components of your PC. It sits inside the case and comes in form factors such as E-ATX, ATX, Micro-ATX, and Mini-ITX.
-* Processor - The processor, or CPU, is the brain of your PC. The major players in the desktop CPU space are Intel and AMD.
-* Memory - Memory is commonly referred to as RAM. It helps your system quickly access the data it needs while running applications. Popular RAM brands include Corsair, Kingston, Crucial, G.Skill, and others.
-* Storage - Storage is used for long-term data. For most modern PCs, a solid-state drive, or SSD, is ideal because of its speed and lack of moving parts compared to a mechanical hard drive. That said, if you need very large storage capacities, traditional hard drives are still cost-effective.
-* Graphics card - A graphics card, or GPU, is commonly associated with gaming, but it is also useful for AI workloads, rendering, video editing, photo editing, and other demanding tasks. Depending on your use case, you can choose between consumer-focused cards and workstation or business-focused cards.
-* Power supply unit - The power supply unit, or PSU, provides power to all the components in your PC. It connects to the motherboard, CPU, graphics card, storage drives, and other components as needed.
+- PC case - The case houses all your components. Cases come in different sizes, like towers, mid towers, mini towers, and the one you choose determines what size motherboard you can use. Or you could get a motherboard of a particular size and get a case that fits it.
+- Motherboard - The motherboard is the main board that connects all the individual components of your PC. It sits inside the case and comes in form factors such as E-ATX, ATX, Micro-ATX, and Mini-ITX.
+- Processor - The processor, or CPU, is the brain of your PC. The major players in the desktop CPU space are Intel and AMD.
+- Memory - Memory is commonly referred to as RAM. It helps your system quickly access the data it needs while running applications. Popular RAM brands include Corsair, Kingston, Crucial, G.Skill, and others.
+- Storage - Storage is used for long-term data. For most modern PCs, a solid-state drive, or SSD, is ideal because of its speed and lack of moving parts compared to a mechanical hard drive. That said, if you need very large storage capacities, traditional hard drives are still cost-effective.
+- Graphics card - A graphics card, or GPU, is commonly associated with gaming, but it is also useful for AI workloads, rendering, video editing, photo editing, and other demanding tasks. Depending on your use case, you can choose between consumer-focused cards and workstation or business-focused cards.
+- Power supply unit - The power supply unit, or PSU, provides power to all the components in your PC. It connects to the motherboard, CPU, graphics card, storage drives, and other components as needed.
 
 ## Things to watch out for
 
