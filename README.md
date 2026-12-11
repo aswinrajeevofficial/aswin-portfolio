@@ -4,7 +4,7 @@ Personal portfolio, writing, and resume site for [Aswin Rajeev](https://aswinraj
 
 The site is a statically generated Astro project, bundled with the [Tone](https://github.com/hanityx/astro-tone) theme (MIT). It includes:
 
-- Posts and portfolio pages generated from Markdown
+- Posts generated from Markdown, plus a curated portfolio page
 - Client-side search over posts, plus a Pagefind-backed `/search` page
 - `Cmd`/`Ctrl` + `K` command palette
 - Dark mode, RSS, sitemap, Open Graph metadata, and JSON-LD
@@ -49,6 +49,7 @@ npm run build
 
 - Site settings, navigation, social links, resume content, and testimonials live in `astro-theme-config.ts`.
 - Blog posts live in `src/content/posts/`. Frontmatter is validated in `src/content.config.ts`.
+- Portfolio cards live in `src/pages/portfolio.astro`; add an entry there to feature another article.
 - Images live in `src/assets/` and are optimized by Astro at build time.
 - Optional comments are configured through `PUBLIC_GISCUS_*` environment variables. See `.env.example`.
 
