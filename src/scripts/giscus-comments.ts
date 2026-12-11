@@ -1,4 +1,5 @@
 import { onReady } from './mount';
+import { getTheme } from './theme';
 
 const GISCUS_ORIGIN = 'https://giscus.app';
 const GISCUS_CLIENT_SRC = `${GISCUS_ORIGIN}/client.js`;
@@ -21,32 +22,12 @@ let giscusThemeSyncFrame = 0;
 let giscusThemeWatchdogTimer: number | null = null;
 let themeSyncEventsMounted = false;
 
-const safeGetItem = (key: string): string | null => {
-  try {
-    return localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-};
-
-const isDarkTheme = (): boolean => {
-  const attr = document.documentElement.getAttribute('data-theme');
-  if (attr === 'dark') return true;
-  if (attr === 'light') return false;
-
-  const stored = safeGetItem('theme');
-  if (stored === 'dark') return true;
-  if (stored === 'light') return false;
-
-  return window.matchMedia('(prefers-color-scheme: dark)').matches;
-};
-
 const getGiscusThemeVariant = (container: HTMLElement): string => {
   if (container.dataset.themeMode !== 'custom') {
     return container.dataset.theme || 'preferred_color_scheme';
   }
 
-  return isDarkTheme() ? 'custom-dark' : 'custom-light';
+  return getTheme() === 'dark' ? 'custom-dark' : 'custom-light';
 };
 
 const resolveGiscusTheme = async (container: HTMLElement): Promise<string> => {
@@ -54,7 +35,7 @@ const resolveGiscusTheme = async (container: HTMLElement): Promise<string> => {
     return container.dataset.theme || 'preferred_color_scheme';
   }
 
-  const isDark = isDarkTheme();
+  const isDark = getTheme() === 'dark';
   const themePath = isDark ? container.dataset.darkThemePath : container.dataset.lightThemePath;
   if (!themePath) return container.dataset.theme || 'preferred_color_scheme';
 

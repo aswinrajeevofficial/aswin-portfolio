@@ -1,18 +1,14 @@
+import { getSystemTheme, readStoredTheme } from './theme';
+
 const root = document.documentElement;
 
 function initScrollDark(prose: HTMLElement) {
-  const userPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   const initialTheme = root.getAttribute('data-theme');
-  let storedTheme: string | null = null;
-  try {
-    storedTheme = localStorage.getItem('theme');
-  } catch {
-    storedTheme = null;
-  }
+  const storedTheme = readStoredTheme();
   if (
     initialTheme === 'dark' ||
     storedTheme === 'dark' ||
-    (!initialTheme && !storedTheme && userPrefersDark)
+    (!initialTheme && !storedTheme && getSystemTheme() === 'dark')
   ) {
     return;
   }
@@ -53,7 +49,7 @@ function initScrollDark(prose: HTMLElement) {
       setThemeFromEffect(storedTheme);
       return;
     }
-    setThemeFromEffect(userPrefersDark ? 'dark' : 'light');
+    setThemeFromEffect(getSystemTheme());
   };
   const observer = new MutationObserver(() => {
     if (effectThemeWrites > 0) {

@@ -27,6 +27,7 @@
 
 <script>
   import { onReady } from '../scripts/mount';
+  import { getTheme, setTheme } from '../scripts/theme';
 
   function mountThemeToggle() {
     const root = document.documentElement;
@@ -39,21 +40,16 @@
       btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
     };
 
-    syncAriaPressed(root.getAttribute('data-theme') === 'dark');
+    syncAriaPressed(getTheme() === 'dark');
 
     const observer = new MutationObserver(() => {
-      syncAriaPressed(root.getAttribute('data-theme') === 'dark');
+      syncAriaPressed(getTheme() === 'dark');
     });
     observer.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
     btn.addEventListener('click', () => {
-      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try {
-        localStorage.setItem('theme', next);
-      } catch {
-        // Keep the visible toggle working when storage is unavailable.
-      }
+      const next = getTheme() === 'dark' ? 'light' : 'dark';
+      setTheme(next);
       syncAriaPressed(next === 'dark');
     });
   }
