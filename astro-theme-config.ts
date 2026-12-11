@@ -35,17 +35,8 @@ const config = {
   footerNav: [{ label: 'Search', href: '/search' }] as NavItem[],
 
   content: {
-    categoryOrder: [
-      'Design',
-      'Getting Started',
-      'Markdown',
-      'Open Source',
-      'Systems',
-      'Notes',
-      'Research',
-      'Performance',
-      'MDX',
-    ],
+    // Categories render in this order in the post filters.
+    categoryOrder: ['Tech'],
   },
 
   behavior: {
