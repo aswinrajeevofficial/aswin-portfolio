@@ -103,13 +103,13 @@ const websiteJsonLd =
 <!-- Theme init — runs early to prevent FOUC -->
 <script is:inline>
   (function () {
-    let d;
+    const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    let d = prefersDark;
     try {
-      d =
-        localStorage.getItem('theme') ||
-        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const stored = localStorage.getItem('theme');
+      if (stored === 'light' || stored === 'dark') d = stored;
     } catch {
-      d = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      // Storage can be unavailable (private mode, blocked cookies); use the OS preference.
     }
     const el = document.documentElement;
     el.setAttribute('data-theme', d);
@@ -183,4 +183,4 @@ const websiteJsonLd =
 {websiteJsonLd && <script is:inline type="application/ld+json" set:html={websiteJsonLd} />}
 
 <!-- Vercel Analytics (opt-in: PUBLIC_VERCEL_ANALYTICS=true) -->
-{analyticsEnabled && <script is:inline defer src="/_vercel/insights/script.js" />}
+{analyticsEnabled && <script is:inline defer src={withBase('/_vercel/insights/script.js')} />}
