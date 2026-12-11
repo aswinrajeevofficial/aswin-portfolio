@@ -1,30 +1,70 @@
-# Astro Starter Kit: Portfolio
+# Aswin Rajeev — Portfolio
 
-```sh
-npm create astro@latest -- --template portfolio
+Personal portfolio, writing, and resume site for [Aswin Rajeev](https://aswinrajeev.me), built with [Astro](https://astro.build).
+
+The site is a statically generated Astro project, bundled with the [Tone](https://github.com/hanityx/astro-tone) theme (MIT). It includes:
+
+- Posts and portfolio pages generated from Markdown
+- Client-side search over posts, plus a Pagefind-backed `/search` page
+- `Cmd`/`Ctrl` + `K` command palette
+- Dark mode, RSS, sitemap, Open Graph metadata, and JSON-LD
+- Optional giscus comments (disabled by default)
+
+## Requirements
+
+- Node.js `22.22.2` or newer (see `.nvmrc`)
+- npm 10+
+
+## Local development
+
+```bash
+npm ci
+npm run dev
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/portfolio)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/portfolio)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/portfolio/devcontainer.json)
+The dev server usually starts at `http://localhost:4321`.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Before opening a pull request or deploying, run:
 
-![portfolio](https://user-images.githubusercontent.com/357379/210779178-a98f0fb7-6b1a-4068-894c-8e1403e26654.jpg)
+```bash
+npm run check
+npm run lint
+npm run lint:css
+npm run build
+```
 
-## 🧞 Commands
+## Commands
 
-All commands are run from the root of the project, from a terminal:
+| Command            | Action                                         |
+| ------------------ | ---------------------------------------------- |
+| `npm run dev`      | Start the local dev server                     |
+| `npm run build`    | Build the site and generate the Pagefind index |
+| `npm run preview`  | Preview the production build                   |
+| `npm run check`    | Run Astro type checks                          |
+| `npm run lint`     | Run ESLint                                     |
+| `npm run lint:css` | Run Stylelint                                  |
+| `npm run format`   | Format source files with Prettier              |
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Content and configuration
 
-## 👀 Want to learn more?
+- Site settings, navigation, social links, resume content, and testimonials live in `astro-theme-config.ts`.
+- Blog posts live in `src/content/posts/`. Frontmatter is validated in `src/content.config.ts`.
+- Images live in `src/assets/` and are optimized by Astro at build time.
+- Optional comments are configured through `PUBLIC_GISCUS_*` environment variables. See `.env.example`.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Deployment
+
+### Docker
+
+```bash
+docker build -t aswin-portfolio .
+docker run --rm -p 8080:80 aswin-portfolio
+```
+
+The Docker image is a two-stage build: Node builds the static site, then Nginx serves `dist/` with compression, asset caching, and the generated `404.html`. See `Dockerfile` and `nginx.conf`.
+
+Other static hosts work too — use `npm run build` and publish the `dist/` directory.
+
+## License
+
+The site content and personal assets are © Aswin Rajeev. Theme code is MIT licensed; see [LICENSE](./LICENSE) for the bundled theme, font, and third-party asset notices.

@@ -1,0 +1,100 @@
+---
+import '../styles/pages/home.css';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import PortfolioGrid from '../components/PortfolioGrid.astro';
+import articleCover1 from '../assets/article-cover-1.jpeg';
+import articleCover2 from '../assets/article-cover-2.jpeg';
+import articleCover3 from '../assets/article-cover-3.jpeg';
+import articleCover4 from '../assets/article-cover-4.jpeg';
+import articleCover5 from '../assets/article-cover-5.jpeg';
+import articleCover6 from '../assets/article-cover-6.jpeg';
+import articleCover7 from '../assets/article-cover-7.jpeg';
+
+const posts = (await getCollection('posts'))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const featured = posts.find((post) => post.data.homeFeatured) ?? posts[0];
+const gridCandidates = posts.filter((post) => post.id !== featured?.id);
+const pinnedGridPosts = gridCandidates
+  .filter((post) => post.data.homeOrder)
+  .sort((a, b) => {
+    const orderDelta = (a.data.homeOrder ?? 0) - (b.data.homeOrder ?? 0);
+    if (orderDelta !== 0) return orderDelta;
+    return b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
+  });
+const fallbackGridPosts = gridCandidates.filter((post) => !post.data.homeOrder);
+const gridPosts = [...pinnedGridPosts, ...fallbackGridPosts].slice(0, 3);
+
+const items = [
+  {
+    title: 'How to use custom data to style your TalkJS chat',
+    description: 'Uses custom properties to style chats differently.',
+    href: 'https://talkjs.com/resources/how-to-use-custom-data-to-style-your-talkjs-chat/',
+    image: articleCover1,
+    publication: 'Talk.JS',
+  },
+  {
+    title: 'How to shard a group chat in TalkJS',
+    description:
+      'Shards a group chat so that members are assigned randomly to different shards to avoid overloading a single chat.',
+    href: 'https://talkjs.com/resources/how-to-shard-a-group-chat-in-talkjs/',
+    image: articleCover2,
+    publication: 'Talk.JS',
+  },
+  {
+    title: 'How to add a hidden user to a TalkJS conversation',
+    description:
+      'Adds a theme and a custom property to hide users in conversations.',
+    href: 'https://talkjs.com/resources/how-to-add-a-hidden-user-to-a-talkjs-conversation/',
+    image: articleCover3,
+    publication: 'Talk.JS',
+  },
+  {
+    title: 'How to add a GIF picker to your TalkJS chat',
+    description:
+      'Integrates the Giphy API with TalkJS to add a GIF picker to a TalkJS chat',
+    href: 'https://talkjs.com/resources/how-to-add-a-gif-picker-to-your-talkjs-chat/',
+    image: articleCover4,
+    publication: 'Talk.JS',
+  },
+  {
+    title: 'How to create a product carousel for a TalkJS chat',
+    description:
+      'Integrates the SneaksAPI with TalkJS to display product data inside HTMLPanels.',
+    href: 'https://dev.to/talkjs/how-to-create-a-product-carousel-for-a-talkjs-chat-1oj2',
+    image: articleCover5,
+    publication: 'Dev.to',
+  },
+  {
+    title: 'How to Implement Stacks and Queues in Java',
+    description:
+      'Implements stacks and queues in Java. Contains visual explainers to make concepts easier to understand.',
+    href: 'https://hackajob.com/talent/blog/how-to-implement-stacks-and-queues-in-java',
+    image: articleCover6,
+    publication: 'Hackajob',
+  },
+  {
+    title: 'How to Implement Linked Lists in Java',
+    description:
+      'Implements linked lists in Java. Contains visual explainers to make concepts easier to understand.',
+    href: 'https://hackajob.com/talent/blog/implementing-linked-lists-in-java',
+    image: articleCover7,
+    publication: 'Hackajob',
+  },
+];
+---
+
+<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+  <main id="main-content" class="home-main">
+    {
+      gridPosts.length > 0 && (
+        <section class="posts-section">
+          <PortfolioGrid items={items} />
+        </section>
+      )
+    }
+  </main>
+</BaseLayout>

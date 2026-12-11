@@ -1,75 +1,111 @@
 ---
-import Icon from './Icon.astro';
+import config from '../../astro-theme-config';
+import { withBase } from '../utils/paths';
 
-const currentYear = new Date().getFullYear();
+const today = new Date();
+const footerTitle = config.site.logoLabel || config.site.title;
+const footerLinks = config.footerNav.filter((item) => item.href !== '/');
 ---
 
-<footer>
-	<div class="group">
-		<p>
-			Designed & Developed in Portland with <a href="https://astro.build/">Astro</a>
-			<Icon icon="rocket-launch" size="1.2em" />
-		</p>
-		<p>&copy; {currentYear} Jeanine White</p>
-	</div>
-	<p class="socials">
-		<a href="https://twitter.com/me"> Twitter</a>
-		<a href="https://github.com/me"> GitHub</a>
-		<a href="https://codepen.io/me"> CodePen</a>
-	</p>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-copy">
+      &copy; {today.getFullYear()}
+      {footerTitle}.
+    </p>
+    {
+      footerLinks.length > 0 && (
+        <nav class="footer-links" aria-label="Footer navigation">
+          {footerLinks.map((item) => (
+            <a href={withBase(item.href)}>{item.label}</a>
+          ))}
+        </nav>
+      )
+    }
+  </div>
 </footer>
+
 <style>
-	footer {
-		display: flex;
-		flex-direction: column;
-		gap: 3rem;
-		margin-top: auto;
-		padding: 3rem 2rem 3rem;
-		text-align: center;
-		color: var(--gray-400);
-		font-size: var(--text-sm);
-	}
+.site-footer {
+  background: transparent;
+  padding: var(--space-4) 0 var(--space-10);
+  margin-top: var(--space-12);
+}
 
-	footer a {
-		color: var(--gray-400);
-		text-decoration: 1px solid underline transparent;
-		text-underline-offset: 0.25em;
-		transition: text-decoration-color var(--theme-transition);
-	}
+.footer-inner {
+  max-width: var(--max-width-wide);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+}
 
-	footer a:hover,
-	footer a:focus {
-		text-decoration-color: currentColor;
-	}
+.footer-copy {
+  font-size: var(--text-footnote);
+  color: var(--label-tertiary);
+  margin: 0;
+}
 
-	.group {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
-	}
+.footer-links {
+  display: flex;
+  gap: var(--space-5);
+}
 
-	.socials {
-		display: flex;
-		justify-content: center;
-		gap: 1rem;
-		flex-wrap: wrap;
-	}
+.footer-links a,
+.footer-links button {
+  font-size: var(--text-footnote);
+  color: var(--label-tertiary);
+  font-family: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  text-decoration: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out);
+}
 
-	@media (min-width: 50em) {
-		footer {
-			flex-direction: row;
-			justify-content: space-between;
-			padding: 2.5rem 5rem;
-		}
+.footer-links a:hover,
+.footer-links button:hover {
+  color: var(--label-primary);
+  opacity: 1;
+}
 
-		.group {
-			flex-direction: row;
-			gap: 1rem;
-			flex-wrap: wrap;
-		}
+@media (min-width: 55rem) {
+  .footer-links {
+    margin-right: calc(var(--max-width-wide) - var(--max-width-content) - var(--space-12));
+  }
+}
 
-		.socials {
-			justify-content: flex-end;
-		}
-	}
+@media (max-width: 600px) {
+  .site-footer {
+    margin-top: var(--space-10);
+  }
+
+  .footer-inner {
+    padding: 0 var(--space-4);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    text-align: left;
+  }
+
+  .footer-links {
+    gap: var(--space-4);
+    flex-wrap: wrap;
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 340px) {
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
 </style>

@@ -1,95 +1,118 @@
 ---
-import Icon from './Icon.astro';
 ---
 
-<theme-toggle>
-	<button>
-		<span class="sr-only">Dark theme</span>
-		<span class="icon light"><Icon icon="sun" /></span>
-		<span class="icon dark"><Icon icon="moon-stars" /></span>
-	</button>
-</theme-toggle>
+<button
+  type="button"
+  class="theme-toggle"
+  id="theme-toggle"
+  aria-label="Toggle dark mode"
+  aria-pressed="false"
+  title="Toggle dark mode"
+>
+  <svg
+    class="theme-icon"
+    xmlns="http://www.w3.org/2000/svg"
+    width="19"
+    height="19"
+    viewBox="0 0 20 20"
+    aria-hidden="true"
+  >
+    <circle class="theme-icon-ring" cx="10" cy="10" r="6.75"></circle>
+    <path class="theme-icon-phase" d="M10 3.25a6.75 6.75 0 0 1 0 13.5 3.65 6.75 0 0 0 0-13.5Z"
+    ></path>
+  </svg>
+</button>
+
+<script is:inline>
+  (function () {
+    function mountThemeToggle() {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      if (!(btn instanceof HTMLButtonElement) || btn.dataset.themeReady === 'true') return;
+      btn.dataset.themeReady = 'true';
+
+      const syncAriaPressed = (dark) => {
+        btn.setAttribute('aria-pressed', String(dark));
+        btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      };
+
+      syncAriaPressed(root.getAttribute('data-theme') === 'dark');
+
+      const observer = new MutationObserver(() => {
+        syncAriaPressed(root.getAttribute('data-theme') === 'dark');
+      });
+      observer.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+      btn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch {
+          // Keep the visible toggle working when storage is unavailable.
+        }
+        syncAriaPressed(next === 'dark');
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', mountThemeToggle, { once: true });
+    } else {
+      mountThemeToggle();
+    }
+  })();
+</script>
 
 <style>
-	button {
-		display: flex;
-		border: 0;
-		border-radius: 999rem;
-		padding: 0;
-		background-color: var(--gray-999);
-		box-shadow: inset 0 0 0 1px var(--accent-overlay);
-		cursor: pointer;
-	}
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--label-secondary);
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
+  flex-shrink: 0;
+}
 
-	.icon {
-		z-index: 1;
-		position: relative;
-		display: flex;
-		padding: 0.5rem;
-		width: 2rem;
-		height: 2rem;
-		font-size: 1rem;
-		color: var(--accent-overlay);
-	}
+.theme-toggle:hover {
+  color: var(--label-primary);
+}
 
-	.icon.light::before {
-		content: '';
-		z-index: -1;
-		position: absolute;
-		inset: 0;
-		background-color: var(--accent-regular);
-		border-radius: 999rem;
-	}
+.theme-toggle:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 0.25rem;
+}
 
-	:global(.theme-dark) .icon.light::before {
-		transform: translateX(100%);
-	}
+.theme-icon {
+  display: block;
+  overflow: visible;
+  transition: transform var(--duration-normal) var(--ease-out);
+}
 
-	:global(.theme-dark) .icon.dark,
-	:global(html:not(.theme-dark)) .icon.light,
-	button[aria-pressed='false'] .icon.light {
-		color: var(--accent-text-over);
-	}
+.theme-icon-ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.45;
+}
 
-	@media (prefers-reduced-motion: no-preference) {
-		.icon,
-		.icon.light::before {
-			transition:
-				transform var(--theme-transition),
-				color var(--theme-transition);
-		}
-	}
+.theme-icon-phase {
+  fill: currentColor;
+  opacity: 0.62;
+  transform-origin: center;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
 
-	@media (forced-colors: active) {
-		.icon.light::before {
-			background-color: SelectedItem;
-		}
-	}
+:global([data-theme='dark']) .theme-icon {
+  transform: rotate(180deg);
+}
+
+:global([data-theme='dark']) .theme-icon-phase {
+  opacity: 0.76;
+}
 </style>
-
-<script>
-	class ThemeToggle extends HTMLElement {
-		constructor() {
-			super();
-
-			const button = this.querySelector('button')!;
-
-			/** Set the theme to dark/light mode. */
-			const setTheme = (dark: boolean) => {
-				document.documentElement.classList[dark ? 'add' : 'remove']('theme-dark');
-				button.setAttribute('aria-pressed', String(dark));
-			};
-
-			// Toggle the theme when a user clicks the button.
-			button.addEventListener('click', () => setTheme(!this.isDark()));
-
-			// Initialize button state to reflect current theme.
-			setTheme(this.isDark());
-		}
-
-		isDark() {
-			return document.documentElement.classList.contains('theme-dark');
-		}
-	}
-	customElements.define('theme-toggle', ThemeToggle);
-</script>

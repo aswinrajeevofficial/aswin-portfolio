@@ -1,119 +1,153 @@
 ---
-import ContactCTA from '../components/ContactCTA.astro';
-import Hero from '../components/Hero.astro';
+import '../styles/pages/about.css';
+import config from '../../astro-theme-config';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { marked } from 'marked';
+
+const profileImageUrl = config.about.profileImage.trim();
+const hasProfileImage = profileImageUrl.length > 0;
+const profileName = config.about.name || config.site.author;
+const profileRole = config.about.role;
+const profileLocation = config.about.location;
+const profileLead = config.about.lead;
+const [headlineFirst, headlineSecond] = config.about.headline;
+const educationLabel = config.about.educationLabel;
+const educationItems = config.about.education;
+const careerLabel = config.about.careerLabel;
+const careerItems = config.about.career;
+const skills = config.about.skills;
+const interestsLabel = config.about.skillsLabel;
+const profileLinks = [
+  {
+    label: 'GitHub',
+    href: config.social.github,
+  },
+  {
+    label: 'LinkedIn',
+    href: config.social.linkedin,
+  },
+  {
+    label: 'Email',
+    href: config.social.email ? `mailto:${config.social.email}` : '',
+  },
+].filter((link) => link.href);
+
+const careerItemsWithMarkdown = careerItems.map((item) => ({
+  ...item,
+  descriptionHtml: marked.parse(item.description),
+}));
+
+const educationItemsWithMarkdown = educationItems.map((item) => ({
+  ...item,
+  descriptionHtml: marked.parse(item.description),
+}));
 ---
 
-<BaseLayout title="About | Jeanine White" description="About Jeanine White Lorem Ipsum">
-	<div class="stack gap-20">
-		<main class="wrapper about">
-			<Hero
-				title="About"
-				tagline="Thanks for stopping by. Read below to learn more about myself and my background."
-			>
-				<img
-					width="1553"
-					height="873"
-					src="/assets/at-work.jpg"
-					alt="Jeanine White at work with a colleague"
-				/>
-			</Hero>
+<BaseLayout title="About" description={profileLead}>
+  <main id="main-content" class="about-main">
+    <section class="about-hero" aria-labelledby="about-title">
+      <div class="about-intro">
+        <h1 id="about-title" class="about-title">
+          {headlineFirst}<br />
+          {headlineSecond}
+        </h1>
+        <p class="about-lead">
+          {profileLead}
+        </p>
+      </div>
 
-			<section>
-				<h2 class="section-title">Background</h2>
-				<div class="content">
-					<p>
-						Lorem ipsum dolor sit amet, <a href="https://astro.build/">Astro</a> makes people happy. Sed
-						do eiusmod tempor incididunt ut labore et dolore magna aliqua. Proin nibh nisl condimentum
-						id venenatis a condimentum vitae. Dapibus ultrices in iaculis nunc. Arcu odio ut sem nulla
-						pharetra diam sit amet. Diam quis enim lobortis scelerisque fermentum dui faucibus in ornare.
-					</p>
-					<p>
-						Arcu dui vivamus arcu felis bibendum ut tristique et egestas. Eget gravida cum sociis
-						natoque penatibus. Cras fermentum odio eu feugiat pretium nibh. Proin nibh nisl
-						condimentum id venenatis. Porta nibh venenatis cras sed felis eget velit. Id diam vel
-						quam elementum pulvinar etiam non.
-					</p>
-					<p>
-						Ultrices tincidunt arcu non sodales neque sodales ut. Sed enim ut sem viverra aliquet
-						eget sit amet. Lacus luctus accumsan tortor posuere ac ut consequat semper viverra.
-						Viverra accumsan in nisl nisi scelerisque eu ultrices. In massa tempor nec feugiat nisl
-						pretium fusce.
-					</p>
-				</div>
-			</section>
-			<section>
-				<h2 class="section-title">Education</h2>
-				<div class="content">
-					<p>Corporis voluptates tenetur laudantium.</p>
-				</div>
-			</section>
-			<section>
-				<h2 class="section-title">Skills</h2>
-				<div class="content">
-					<p>officia unde omnis</p>
-				</div>
-			</section>
-		</main>
+      <aside
+        class:list={['profile-panel', !hasProfileImage && 'profile-panel--text']}
+        aria-label="Profile preview"
+      >
+        {
+          hasProfileImage && (
+            <figure class="profile-media">
+              <img
+                src={profileImageUrl}
+                width="720"
+                height="720"
+                alt={`${profileName} profile portrait`}
+                loading="eager"
+                referrerpolicy="no-referrer"
+              />
+            </figure>
+          )
+        }
+        <div class="profile-summary">
+          <p class="profile-name">{profileName}</p>
+          <p class="profile-role">{profileRole}</p>
+        </div>
+        <dl class="profile-meta">
+          <div>
+            <dt>Location</dt>
+            <dd>{profileLocation}</dd>
+          </div>
+          {
+            profileLinks.length > 0 && (
+              <div>
+                <dt>Links</dt>
+                <dd class="profile-links">
+                  {profileLinks.map((link) => (
+                    <a
+                      href={link.href}
+                      target={link.href.startsWith('mailto:') ? undefined : '_blank'}
+                      rel={link.href.startsWith('mailto:') ? undefined : 'noopener'}
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </dd>
+              </div>
+            )
+          }
+        </dl>
+      </aside>
+    </section>
 
-		<ContactCTA />
-	</div>
+    <section class="about-section" aria-label={careerLabel}>
+      <p class="section-label">{careerLabel}</p>
+      <div class="career-list">
+        {
+          careerItemsWithMarkdown.map((item) => (
+            <article class="career-item">
+              <time>{item.period}</time>
+              <div>
+                <h3>
+                  {item.role} @ {item.title}
+                </h3>
+                <div class="career-description" set:html={item.descriptionHtml} />
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="about-section about-statement" aria-label={educationLabel}>
+      <p class="section-label">{educationLabel}</p>
+      <div class="career-list">
+        {
+          educationItemsWithMarkdown.map((item) => (
+            <article class="career-item">
+              <time>{item.period}</time>
+              <div>
+                <h3>{item.college}</h3>
+                <p class="career-role">{item.role}</p>
+                <p class="career-grade">Grade: {item.grade}</p>
+                <div class="career-description" set:html={item.descriptionHtml} />
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="about-section about-statement" aria-label={interestsLabel}>
+      <p class="section-label">{interestsLabel}</p>
+      <ul class="skills">
+        {skills.map((item) => <li class="skills-list">{item}</li>)}
+      </ul>
+    </section>
+  </main>
 </BaseLayout>
-
-<style>
-	.about {
-		display: flex;
-		flex-direction: column;
-		gap: 3.5rem;
-	}
-
-	img {
-		margin-top: 1.5rem;
-		border-radius: 1.5rem;
-		box-shadow: var(--shadow-md);
-	}
-
-	section {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
-		color: var(--gray-200);
-	}
-
-	.section-title {
-		grid-column-start: 1;
-		font-size: var(--text-xl);
-		color: var(--gray-0);
-	}
-
-	.content {
-		grid-column: 2 / 4;
-	}
-
-	.content :global(a) {
-		text-decoration: 1px solid underline transparent;
-		text-underline-offset: 0.25em;
-		transition: text-decoration-color var(--theme-transition);
-	}
-
-	.content :global(a:hover),
-	.content :global(a:focus) {
-		text-decoration-color: currentColor;
-	}
-
-	@media (min-width: 50em) {
-		.about {
-			display: grid;
-			grid-template-columns: 1fr 60% 1fr;
-		}
-
-		.about > :global(:first-child) {
-			grid-column-start: 2;
-		}
-
-		section {
-			display: contents;
-			font-size: var(--text-lg);
-		}
-	}
-</style>

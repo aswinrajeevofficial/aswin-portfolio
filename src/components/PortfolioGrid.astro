@@ -1,0 +1,100 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image, getImage } from 'astro:assets';
+import '../styles/pages/portfolio.css';
+
+type PortfolioItem = {
+  title: string;
+  description?: string;
+  href: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  publication?: string;
+  date?: string;
+  ctaLabel?: string;
+};
+
+type Props = {
+  items: PortfolioItem[];
+  variant?: 'home' | 'related';
+};
+
+const { items, variant = 'home' } = Astro.props;
+
+const placeholderEntries = await Promise.all(
+  items.map(
+    async (item) =>
+      [
+        item.href,
+        item.image
+          ? (
+              await getImage({
+                src: item.image,
+                width: 48,
+                format: 'webp',
+                quality: 28,
+              })
+            ).src
+          : undefined,
+      ] as const
+  )
+);
+
+const imagePlaceholderByHref = new Map<string, string | undefined>(placeholderEntries);
+const imagePlaceholderStyle = (src: string | undefined) =>
+  src ? `--tone-image-placeholder: url("${src}");` : undefined;
+---
+
+<div class:list={['portfolio-grid', `portfolio-grid--${variant}`]}>
+  {
+    items.map((item, index) => (
+      <article class:list={['portfolio-card', `portfolio-card--slot-${index + 1}`]}>
+        <a
+          href={item.href}
+          class="portfolio-card-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Visit article: ${item.title}`}
+        >
+          <div
+            class="portfolio-card-media"
+            style={imagePlaceholderStyle(imagePlaceholderByHref.get(item.href))}
+          >
+            {item.image ? (
+              <Image
+                src={item.image}
+                alt={item.imageAlt ?? item.title}
+                class="portfolio-card-img"
+                widths={[320, 480, 700, 960, 1280, 1600]}
+                sizes={
+                  index > 0
+                    ? '(max-width: 339px) calc(100vw - 32px), (max-width: 600px) calc((100vw - 44px) / 2), (max-width: 900px) 32rem, 45vw'
+                    : '(max-width: 600px) calc(100vw - 32px), (max-width: 900px) 32rem, 45vw'
+                }
+                quality={88}
+              />
+            ) : (
+              <div class="portfolio-card-placeholder" />
+            )}
+            <div class="portfolio-card-veil" />
+          </div>
+
+          <div class="portfolio-card-body">
+            <div class="portfolio-card-meta">
+              {item.publication && <p class="portfolio-card-publication">{item.publication}</p>}
+            </div>
+
+            <h3 class="portfolio-card-title">{item.title}</h3>
+
+            {item.description && <p class="portfolio-card-desc">{item.description}</p>}
+
+            <span class="portfolio-card-button">
+              {'Visit article'}
+              <span aria-hidden="true">↗</span>
+            </span>
+          </div>
+        </a>
+      </article>
+    ))
+  }
+</div>

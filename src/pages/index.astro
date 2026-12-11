@@ -1,249 +1,218 @@
 ---
+import '../styles/pages/home.css';
+import portfolioCover from '../assets/portfolio-cover.png';
+import { Image, getImage } from 'astro:assets';
 import { getCollection } from 'astro:content';
-// Component Imports
-import CallToAction from '../components/CallToAction.astro';
-// Page section components
-import ContactCTA from '../components/ContactCTA.astro';
-import Grid from '../components/Grid.astro';
-import Hero from '../components/Hero.astro';
-import Icon from '../components/Icon.astro';
-import Pill from '../components/Pill.astro';
-import PortfolioPreview from '../components/PortfolioPreview.astro';
-import Skills from '../components/Skills.astro';
-// Layout import — provides basic page elements: <head>, <nav>, <footer> etc.
+import FeaturedPostGrid from '../components/FeaturedPostGrid.astro';
+import FormattedDate from '../components/FormattedDate.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { DATE_LOCALE, SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { getUiText } from '../ui';
+import { withBase } from '../utils/paths';
+import config from '../../astro-theme-config';
+const tr = getUiText();
 
-// Content Fetching: List four most recent work projects
-const projects = (await getCollection('work'))
-	.sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
-	.slice(0, 4);
+const posts = (await getCollection('posts'))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
-// Full Astro Component Syntax:
-// https://docs.astro.build/basics/astro-components/
+const featured = posts.find((post) => post.data.homeFeatured) ?? posts[0];
+const heroCandidates = posts.filter((post) => post.id !== featured?.id);
+const pinnedHeroPosts = posts
+  .filter((post) => post.id !== featured?.id && post.data.homeHeroOrder)
+  .sort((a, b) => {
+    const orderDelta = (a.data.homeHeroOrder ?? 0) - (b.data.homeHeroOrder ?? 0);
+    if (orderDelta !== 0) return orderDelta;
+    return b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
+  });
+const fallbackHeroPosts = heroCandidates.filter((post) => !post.data.homeHeroOrder);
+const heroPosts = [...pinnedHeroPosts, ...fallbackHeroPosts].slice(0, 2);
+const heroDateFormatter = new Intl.DateTimeFormat(DATE_LOCALE, {
+  year: 'numeric',
+  month: 'short',
+  day: '2-digit',
+});
+const getHeroDateParts = (date: Date) => {
+  const parts = heroDateFormatter.formatToParts(date);
+  return {
+    label: heroDateFormatter.format(date),
+    parts,
+  };
+};
+const gridCandidates = posts.filter((post) => post.id !== featured?.id);
+const pinnedGridPosts = gridCandidates
+  .filter((post) => post.data.homeOrder)
+  .sort((a, b) => {
+    const orderDelta = (a.data.homeOrder ?? 0) - (b.data.homeOrder ?? 0);
+    if (orderDelta !== 0) return orderDelta;
+    return b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
+  });
+const fallbackGridPosts = gridCandidates.filter((post) => !post.data.homeOrder);
+const gridPosts = [...pinnedGridPosts, ...fallbackGridPosts].slice(0, 3);
+const featuredPlaceholder = featured?.data.heroImage
+  ? await getImage({
+      src: featured.data.heroImage,
+      width: 48,
+      format: 'webp',
+      quality: 28,
+    })
+  : undefined;
+const featuredPlaceholderStyle = featuredPlaceholder
+  ? `--tone-image-placeholder: url("${featuredPlaceholder.src}");`
+  : undefined;
+const testimonials = config.about.testimonials;
+const [leadTestimonial, ...moreTestimonials] = testimonials;
 ---
 
-<BaseLayout>
-	<div class="stack gap-20 lg:gap-48">
-		<div class="wrapper stack gap-8 lg:gap-20">
-			<header class="hero">
-				<Hero
-					title="Hello, my name is Jeanine White"
-					tagline="I am a Creative Developer who is currently based in Portland, Oregon."
-					align="start"
-				>
-					<div class="roles">
-						<Pill><Icon icon="code" size="1.33em" /> Developer</Pill>
-						<Pill><Icon icon="microphone-stage" size="1.33em" /> Speaker</Pill>
-						<Pill><Icon icon="pencil-line" size="1.33em" /> Writer</Pill>
-					</div>
-				</Hero>
+<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+  <main id="main-content" class="home-main">
+    <section class="hero">
+      <h1 class="hero-title">
+        <span class="hero-title-line">{tr.heroTitle}</span>
+        {
+          tr.heroTitleLine2 && (
+            <span class="hero-title-line hero-title-line--accent">{tr.heroTitleLine2}</span>
+          )
+        }
+      </h1>
 
-				<img
-					alt="Jeanine White smiling in a red plaid shirt and tortoise shell glasses"
-					width="480"
-					height="620"
-					src="/assets/portrait.jpg"
-				/>
-			</header>
+      <div class="hero-flex-wrapper">
+        <div style={featuredPlaceholderStyle}>
+          <Image
+            src={portfolioCover}
+            alt={featured?.data.title ?? SITE_TITLE}
+            class="hero-img"
+            quality={88}
+            loading="lazy"
+            width="380"
+          />
+        </div>
+        <p class="hero-desc">{SITE_DESCRIPTION}</p>
+      </div>
+      {
+        featured && (
+          <section class="featured-section">
+            <a href={withBase(`/posts/${featured.id}/`)} class="featured-card">
+              <div class="featured-text">
+                <p class="featured-meta">
+                  <FormattedDate date={featured.data.pubDate} />
+                </p>
+                <h2 class="featured-title">{featured.data.title}</h2>
+                {featured.data.description && (
+                  <p class="featured-desc">{featured.data.description}</p>
+                )}
+                <span class="featured-cta">{tr.readLink}</span>
+              </div>
+              <div class="featured-thumb-wrap" style={featuredPlaceholderStyle}>
+                {featured.data.heroImage ? (
+                  <Image
+                    src={featured.data.heroImage}
+                    alt={featured.data.title}
+                    class="featured-thumb"
+                    widths={[400, 720, 960, 1280]}
+                    sizes="(max-width: 600px) calc(100vw - 32px), 360px"
+                    quality={88}
+                    loading="lazy"
+                  />
+                ) : (
+                  <div class="featured-thumb card-img-placeholder" />
+                )}
+              </div>
+            </a>
+          </section>
+        )
+      }
+      {
+        heroPosts.length > 0 && (
+          <nav class="hero-recent" aria-label="Selected posts">
+            <div class="hero-recent-list">
+              {heroPosts.map((post) => {
+                const heroDate = getHeroDateParts(post.data.pubDate);
 
-			<Skills />
-		</div>
+                return (
+                  <a href={withBase(`/posts/${post.id}/`)} class="hero-recent-item">
+                    <span class="hero-recent-main">
+                      <span class="hero-recent-title">{post.data.title}</span>
+                      <span class="hero-recent-arrow" aria-hidden="true">
+                        ↗
+                      </span>
+                    </span>
+                    <span class="hero-recent-date">
+                      <time datetime={post.data.pubDate.toISOString()} aria-label={heroDate.label}>
+                        {heroDate.parts.map((part) => (
+                          <span class={`hero-recent-date-${part.type}`}>{part.value}</span>
+                        ))}
+                      </time>
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
+          </nav>
+        )
+      }
+    </section>
+    {
+      gridPosts.length > 0 && (
+        <section class="posts-section">
+          <div class="posts-header">
+            <a href={withBase('/posts')} class="view-all">
+              {tr.viewAll}
+            </a>
+          </div>
+          <FeaturedPostGrid posts={gridPosts} />
+        </section>
+      )
+    }
+    {
+      leadTestimonial && (
+        <section class="testimonials-section" aria-labelledby="testimonials-title">
+          <div class="testimonials-header">
+            <span class="testimonials-accent" aria-hidden="true" />
+            <h2 id="testimonials-title" class="testimonials-title">
+              Testimonials
+            </h2>
+            <span class="testimonials-rule" aria-hidden="true" />
+          </div>
 
-		<main class="wrapper stack gap-20 lg:gap-48">
-			<section class="section with-background with-cta">
-				<header class="section-header stack gap-2 lg:gap-4">
-					<h3>Selected Work</h3>
-					<p>Take a look below at some of my featured work for clients from the past few years.</p>
-				</header>
+          <figure class="testimonial testimonial--lead">
+            <blockquote class="testimonial-quote">
+              <p>“{leadTestimonial.quote}”</p>
+            </blockquote>
+            <figcaption class="testimonial-author">
+              <span class="testimonial-author-rule" aria-hidden="true" />
+              <span class="testimonial-author-details">
+                <strong>{leadTestimonial.name}</strong>
+                <span>
+                  {leadTestimonial.role}, {leadTestimonial.company}
+                </span>
+              </span>
+            </figcaption>
+          </figure>
 
-				<div class="gallery">
-					<Grid variant="offset">
-						{
-							projects.map((project) => (
-								<li>
-									<PortfolioPreview project={project} />
-								</li>
-							))
-						}
-					</Grid>
-				</div>
-
-				<div class="cta">
-					<CallToAction href="/work/">
-						View All
-						<Icon icon="arrow-right" size="1.2em" />
-					</CallToAction>
-				</div>
-			</section>
-
-			<section class="section with-background bg-variant">
-				<header class="section-header stack gap-2 lg:gap-4">
-					<h3>Mentions</h3>
-					<p>
-						I have been fortunate enough to receive praise for my work in several publications. Take
-						a look below to learn more.
-					</p>
-				</header>
-
-				<div class="gallery">
-					<Grid variant="small">
-						{
-							['Medium', 'BuzzFeed', 'The Next Web', 'awwwards.', 'TechCrunch'].map((brand) => (
-								<li class="mention-card">
-									<p>{brand}</p>
-								</li>
-							))
-						}
-					</Grid>
-				</div>
-			</section>
-		</main>
-
-		<ContactCTA />
-	</div>
+          {
+            moreTestimonials.length > 0 && (
+              <div class="testimonials-ledger">
+                {moreTestimonials.map((testimonial) => (
+                  <figure class="testimonial testimonial--entry">
+                    <blockquote class="testimonial-quote">
+                      <p>“{testimonial.quote}”</p>
+                    </blockquote>
+                    <figcaption class="testimonial-author">
+                      <span class="testimonial-author-details">
+                        <strong>{testimonial.name}</strong>
+                        <span>
+                          {testimonial.role}, {testimonial.company}
+                        </span>
+                      </span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            )
+          }
+        </section>
+      )
+    }
+  </main>
 </BaseLayout>
-
-<style>
-	.hero {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 2rem;
-	}
-
-	.roles {
-		display: none;
-	}
-
-	.hero img {
-		aspect-ratio: 5 / 4;
-		object-fit: cover;
-		object-position: top;
-		border-radius: 1.5rem;
-		box-shadow: var(--shadow-md);
-	}
-
-	@media (min-width: 50em) {
-		.hero {
-			display: grid;
-			grid-template-columns: 6fr 4fr;
-			padding-inline: 2.5rem;
-			gap: 3.75rem;
-		}
-
-		.roles {
-			margin-top: 0.5rem;
-			display: flex;
-			gap: 0.5rem;
-		}
-
-		.hero img {
-			aspect-ratio: 3 / 4;
-			border-radius: 4.5rem;
-			object-fit: cover;
-		}
-	}
-
-	/* ====================================================== */
-
-	.section {
-		display: grid;
-		gap: 2rem;
-	}
-
-	.with-background {
-		position: relative;
-	}
-
-	.with-background::before {
-		--hero-bg: var(--bg-image-subtle-2);
-
-		content: '';
-		position: absolute;
-		pointer-events: none;
-		left: 50%;
-		width: 100vw;
-		aspect-ratio: calc(2.25 / var(--bg-scale));
-		top: 0;
-		transform: translateY(-75%) translateX(-50%);
-		background:
-			url('/assets/backgrounds/noise.png') top center/220px repeat,
-			var(--hero-bg) center center / var(--bg-gradient-size) no-repeat,
-			var(--gray-999);
-		background-blend-mode: overlay, normal, normal, normal;
-		mix-blend-mode: var(--bg-blend-mode);
-		z-index: -1;
-	}
-
-	.with-background.bg-variant::before {
-		--hero-bg: var(--bg-image-subtle-1);
-	}
-
-	.section-header {
-		justify-self: center;
-		text-align: center;
-		max-width: 50ch;
-		font-size: var(--text-md);
-		color: var(--gray-300);
-	}
-
-	.section-header h3 {
-		font-size: var(--text-2xl);
-	}
-
-	@media (min-width: 50em) {
-		.section {
-			grid-template-columns: repeat(4, 1fr);
-			grid-template-areas: 'header header header header' 'gallery gallery gallery gallery';
-			gap: 5rem;
-		}
-
-		.section.with-cta {
-			grid-template-areas: 'header header header cta' 'gallery gallery gallery gallery';
-		}
-
-		.section-header {
-			grid-area: header;
-			font-size: var(--text-lg);
-		}
-
-		.section-header h3 {
-			font-size: var(--text-4xl);
-		}
-
-		.with-cta .section-header {
-			justify-self: flex-start;
-			text-align: left;
-		}
-
-		.gallery {
-			grid-area: gallery;
-		}
-
-		.cta {
-			grid-area: cta;
-		}
-	}
-
-	/* ====================================================== */
-
-	.mention-card {
-		display: flex;
-		height: 7rem;
-		justify-content: center;
-		align-items: center;
-		text-align: center;
-		border: 1px solid var(--gray-800);
-		border-radius: 1.5rem;
-		color: var(--gray-300);
-		background: var(--gradient-subtle);
-		box-shadow: var(--shadow-sm);
-	}
-
-	@media (min-width: 50em) {
-		.mention-card {
-			border-radius: 1.5rem;
-			height: 9.5rem;
-		}
-	}
-</style>
