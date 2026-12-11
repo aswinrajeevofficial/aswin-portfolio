@@ -29,59 +29,55 @@ const navItems = config.nav;
   </nav>
 </header>
 
-<script is:inline>
-  (function () {
-    function mountAutoHideHeader() {
-      const header = document.querySelector('.site-header');
-      if (!(header instanceof HTMLElement) || header.dataset.scrollReady === 'true') return;
-      header.dataset.scrollReady = 'true';
+<script>
+  import { onReady } from '../scripts/mount';
 
-      let lastY = window.scrollY;
-      let ticking = false;
+  function mountAutoHideHeader() {
+    const header = document.querySelector('.site-header');
+    if (!(header instanceof HTMLElement) || header.dataset.scrollReady === 'true') return;
+    header.dataset.scrollReady = 'true';
 
-      const sync = () => {
-        const currentY = window.scrollY;
-        const delta = currentY - lastY;
-        const activeElement = document.activeElement;
-        const hasKeyboardFocus =
-          activeElement instanceof HTMLElement &&
-          header.contains(activeElement) &&
-          activeElement.matches(':focus-visible');
+    let lastY = window.scrollY;
+    let ticking = false;
 
-        header.classList.toggle('is-scrolled', currentY > 8);
+    const sync = () => {
+      const currentY = window.scrollY;
+      const delta = currentY - lastY;
+      const activeElement = document.activeElement;
+      const hasKeyboardFocus =
+        activeElement instanceof HTMLElement &&
+        header.contains(activeElement) &&
+        activeElement.matches(':focus-visible');
 
-        if (currentY < 24 || hasKeyboardFocus) {
-          header.classList.remove('is-hidden');
-        } else if (delta > 8 && currentY > 96) {
-          header.classList.add('is-hidden');
-        } else if (delta < -8) {
-          header.classList.remove('is-hidden');
+      header.classList.toggle('is-scrolled', currentY > 8);
+
+      if (currentY < 24 || hasKeyboardFocus) {
+        header.classList.remove('is-hidden');
+      } else if (delta > 8 && currentY > 96) {
+        header.classList.add('is-hidden');
+      } else if (delta < -8) {
+        header.classList.remove('is-hidden');
+      }
+
+      lastY = currentY;
+      ticking = false;
+    };
+
+    sync();
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          window.requestAnimationFrame(sync);
+          ticking = true;
         }
+      },
+      { passive: true }
+    );
+  }
 
-        lastY = currentY;
-        ticking = false;
-      };
-
-      sync();
-
-      window.addEventListener(
-        'scroll',
-        () => {
-          if (!ticking) {
-            window.requestAnimationFrame(sync);
-            ticking = true;
-          }
-        },
-        { passive: true }
-      );
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', mountAutoHideHeader, { once: true });
-    } else {
-      mountAutoHideHeader();
-    }
-  })();
+  onReady(mountAutoHideHeader);
 </script>
 
 <style>

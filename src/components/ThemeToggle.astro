@@ -25,44 +25,40 @@
   </svg>
 </button>
 
-<script is:inline>
-  (function () {
-    function mountThemeToggle() {
-      const root = document.documentElement;
-      const btn = document.getElementById('theme-toggle');
-      if (!(btn instanceof HTMLButtonElement) || btn.dataset.themeReady === 'true') return;
-      btn.dataset.themeReady = 'true';
+<script>
+  import { onReady } from '../scripts/mount';
 
-      const syncAriaPressed = (dark) => {
-        btn.setAttribute('aria-pressed', String(dark));
-        btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-      };
+  function mountThemeToggle() {
+    const root = document.documentElement;
+    const btn = document.getElementById('theme-toggle');
+    if (!(btn instanceof HTMLButtonElement) || btn.dataset.themeReady === 'true') return;
+    btn.dataset.themeReady = 'true';
 
+    const syncAriaPressed = (dark: boolean) => {
+      btn.setAttribute('aria-pressed', String(dark));
+      btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    };
+
+    syncAriaPressed(root.getAttribute('data-theme') === 'dark');
+
+    const observer = new MutationObserver(() => {
       syncAriaPressed(root.getAttribute('data-theme') === 'dark');
+    });
+    observer.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
-      const observer = new MutationObserver(() => {
-        syncAriaPressed(root.getAttribute('data-theme') === 'dark');
-      });
-      observer.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // Keep the visible toggle working when storage is unavailable.
+      }
+      syncAriaPressed(next === 'dark');
+    });
+  }
 
-      btn.addEventListener('click', () => {
-        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
-        try {
-          localStorage.setItem('theme', next);
-        } catch {
-          // Keep the visible toggle working when storage is unavailable.
-        }
-        syncAriaPressed(next === 'dark');
-      });
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', mountThemeToggle, { once: true });
-    } else {
-      mountThemeToggle();
-    }
-  })();
+  onReady(mountThemeToggle);
 </script>
 
 <style>
