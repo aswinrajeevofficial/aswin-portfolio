@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # Stage 1: Build the Astro site
-FROM node:22.22.2-alpine AS builder
+FROM node:24.24.0-alpine AS builder
 WORKDIR /app
 
 ENV CI=true

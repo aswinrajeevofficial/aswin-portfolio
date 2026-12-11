@@ -12,7 +12,7 @@ The site is a statically generated Astro project, bundled with the [Tone](https:
 
 ## Requirements
 
-- Node.js `22.22.2` or newer (see `.nvmrc`)
+- Node.js `24.24.0` or newer (see `.nvmrc`)
 - npm 10+
 
 ## Local development
