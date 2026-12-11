@@ -61,6 +61,8 @@ export function mountSearchPalette(root: ParentNode = document) {
 
   const input = dialog.querySelector('[data-search-palette-input]');
   const results = dialog.querySelector('[data-search-palette-results]');
+  const emptyState = dialog.querySelector('[data-search-palette-empty]');
+  const status = dialog.querySelector('[data-search-palette-status]');
   const closeButton = dialog.querySelector('[data-search-palette-close]');
   if (!(input instanceof HTMLInputElement) || !(results instanceof HTMLElement)) return;
 
@@ -69,9 +71,23 @@ export function mountSearchPalette(root: ParentNode = document) {
   let renderedItems: SearchItem[] = [];
 
   const syncActiveItem = () => {
-    results.querySelectorAll<HTMLElement>('[data-search-palette-item]').forEach((item) => {
-      item.classList.toggle('is-active', Number(item.dataset.index || 0) === activeIndex);
+    const options = results.querySelectorAll<HTMLElement>('[data-search-palette-item]');
+    options.forEach((item) => {
+      const isActive = Number(item.dataset.index || 0) === activeIndex;
+      item.classList.toggle('is-active', isActive);
+      item.setAttribute('aria-selected', String(isActive));
     });
+
+    const activeOption = options[activeIndex];
+    if (activeOption?.id) {
+      input.setAttribute('aria-activedescendant', activeOption.id);
+    } else {
+      input.removeAttribute('aria-activedescendant');
+    }
+  };
+
+  const setStatus = (message: string) => {
+    if (status) status.textContent = message;
   };
 
   const render = () => {
@@ -86,15 +102,27 @@ export function mountSearchPalette(root: ParentNode = document) {
     activeIndex = Math.min(activeIndex, Math.max(renderedItems.length - 1, 0));
 
     if (renderedItems.length === 0) {
-      results.innerHTML = '<p class="search-palette-empty">No matching posts.</p>';
+      results.replaceChildren();
+      results.hidden = true;
+      if (emptyState instanceof HTMLElement) emptyState.hidden = false;
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+      setStatus('No matching posts.');
       return;
     }
+
+    results.hidden = false;
+    if (emptyState instanceof HTMLElement) emptyState.hidden = true;
 
     results.innerHTML = renderedItems
       .map(
         (item, index) => `
           <a
             class="search-palette-item${index === activeIndex ? ' is-active' : ''}"
+            id="search-palette-option-${index}"
+            role="option"
+            aria-selected="${index === activeIndex}"
+            tabindex="-1"
             href="${escapeHtml(item.href)}"
             data-search-palette-item
             data-index="${index}"
@@ -108,6 +136,10 @@ export function mountSearchPalette(root: ParentNode = document) {
         `
       )
       .join('');
+
+    input.setAttribute('aria-expanded', 'true');
+    setStatus(`${renderedItems.length} result${renderedItems.length === 1 ? '' : 's'}.`);
+    syncActiveItem();
   };
 
   const open = () => {

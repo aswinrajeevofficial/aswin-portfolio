@@ -27,6 +27,10 @@ const items = posts.map((post) => ({
         data-search-palette-input
         placeholder="Search posts"
         autocomplete="off"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-controls="search-palette-results"
         aria-label="Search posts"
       />
       <button
@@ -41,7 +45,17 @@ const items = posts.map((post) => ({
       </button>
     </div>
 
-    <div class="search-palette-results" data-search-palette-results></div>
+    <div
+      class="search-palette-results"
+      id="search-palette-results"
+      role="listbox"
+      aria-label="Search results"
+      data-search-palette-results
+    ></div>
+    <p class="search-palette-empty" data-search-palette-empty hidden>
+      No matching posts.
+    </p>
+    <p class="sr-only" data-search-palette-status role="status" aria-live="polite"></p>
   </div>
 </dialog>
 
@@ -214,7 +228,7 @@ const items = posts.map((post) => ({
     white-space: nowrap;
   }
 
-  .search-palette-results :global(.search-palette-empty) {
+  .search-palette-empty {
     margin: 0;
     padding: var(--space-6) var(--space-4);
     color: var(--label-tertiary);
