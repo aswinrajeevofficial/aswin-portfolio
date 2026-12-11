@@ -10,13 +10,16 @@ export function withBase(path: string) {
   return normalizedPath ? `${normalizedBase}${normalizedPath}` : normalizedBase;
 }
 
-export function withoutBase(path: string) {
-  const base = import.meta.env.BASE_URL || '/';
-  if (base === '/') return path;
+export function stripBase(path: string, base: string) {
+  if (!base || base === '/') return path;
 
   const normalizedBase = base.endsWith('/') ? base.slice(0, -1) : base;
   if (!path.startsWith(normalizedBase)) return path;
 
   const stripped = path.slice(normalizedBase.length);
   return stripped || '/';
+}
+
+export function withoutBase(path: string) {
+  return stripBase(path, import.meta.env.BASE_URL || '/');
 }

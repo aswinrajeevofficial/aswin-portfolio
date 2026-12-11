@@ -9,6 +9,7 @@ import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import rehypeSlug from 'rehype-slug';
 import config from './astro-theme-config.ts';
 import { toneExpressiveCodeOptions } from './src/config/expressive-code.ts';
+import { stripBase } from './src/utils/paths.ts';
 import { unified } from '@astrojs/markdown-remark';
 
 // https://astro.build/config
@@ -17,14 +18,6 @@ const configuredSite = process.env.ASTRO_SITE_URL || config.site.url;
 const configuredBaseValue = process.env.ASTRO_SITE_BASE ?? config.site.base;
 const configuredBase = configuredBaseValue === '/' ? '' : configuredBaseValue.replace(/\/$/, '');
 
-/** @param {string} pathname */
-function withoutConfiguredBase(pathname) {
-  if (!configuredBase) return pathname;
-  if (!pathname.startsWith(configuredBase)) return pathname;
-
-  return pathname.slice(configuredBase.length) || '/';
-}
-
 export default defineConfig({
   site: configuredSite,
   base: configuredBase || undefined,
@@ -32,7 +25,8 @@ export default defineConfig({
     expressiveCode(toneExpressiveCodeOptions),
     mdx(),
     sitemap({
-      filter: (page) => !sitemapExcludedPaths.has(withoutConfiguredBase(new URL(page).pathname)),
+      filter: (page) =>
+        !sitemapExcludedPaths.has(stripBase(new URL(page).pathname, configuredBase)),
     }),
   ],
   build: {
