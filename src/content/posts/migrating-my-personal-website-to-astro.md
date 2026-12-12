@@ -4,7 +4,6 @@ description: 'Migrating my personal website from a propreitary low-code builder 
 pubDate: '2026-08-23'
 category: 'Tech'
 heroImage: '../../assets/migrating-my-personal-website.jpg'
-homeFeatured: true
 ---
 
 # Migrating my personal website to Astro

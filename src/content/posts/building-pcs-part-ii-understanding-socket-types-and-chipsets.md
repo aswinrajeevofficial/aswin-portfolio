@@ -4,7 +4,6 @@ description: 'Learn more about sockets and chipsets before starting your first P
 pubDate: '2026-06-04'
 category: 'Tech'
 heroImage: '../../assets/building-pcs-part-ii.jpg'
-homeFeatured: true
 ---
 
 If you're a seasoned PC builder, you'll know all about socket types. Getting a processor is only half the battle because you need a motherboard with a supported socket and chipset. In this blog, I'll introduce you to socket types and chipsets and how you can pick out compatible parts for your next PC build.

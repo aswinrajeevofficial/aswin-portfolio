@@ -4,7 +4,6 @@ description: 'Get into the world of PC building.'
 pubDate: '2026-04-29'
 category: 'Tech'
 heroImage: '../../assets/building-pcs-part-i.jpeg'
-homeFeatured: true
 ---
 
 I built my first gaming PC when I was in the 8th grade. It wasn’t a beast by any means, but to my surprise, it booted up when I went back home recently. A PC I built in 2011 powered on without any issues in 2026. I remember spending countless hours on research just to get all the right parts and put it all together. Somehow, that made me feel like I had done everything right with that build.
