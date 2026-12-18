@@ -45,16 +45,16 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
     "@eslint/js": "^10.0.1",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.3",
     "pagefind": "^1.5.2",
     "postcss-html": "^2.0.1",
-    "prettier": "^3.8.3",
+    "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "stylelint": "^18.2.0",
     "stylelint-config-standard": "^41.1.0",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.46.3"
+    "typescript-eslint": "^8.76.0"
   },
   "overrides": {
     "postcss-selector-parser": "^7.1.6",
